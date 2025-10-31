@@ -1,0 +1,11 @@
+@model Lab_Torrico_Sem11.Models.Invoice
+
+<h2>Delete Invoice</h2>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="idInvoices" />
+    <div class="mb-3">
+        <p>Are you sure you want to delete invoice <strong>@Model.InvoiceNumber</strong>?</p>
+    </div>
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

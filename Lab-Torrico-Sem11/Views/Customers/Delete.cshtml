@@ -1,0 +1,11 @@
+@model Lab_Torrico_Sem11.Models.Customer
+
+<h2>Delete Customer</h2>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="idCustomers" />
+    <div class="mb-3">
+        <p>Are you sure you want to delete <strong>@Model.FirstName @Model.LastName</strong>?</p>
+    </div>
+    <button class="btn btn-danger" type="submit">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

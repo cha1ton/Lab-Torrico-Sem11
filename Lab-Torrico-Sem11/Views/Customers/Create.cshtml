@@ -1,0 +1,18 @@
+@model Lab_Torrico_Sem11.Models.Customer
+
+<h2>Create Customer</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">First Name</label>
+        <input class="form-control" asp-for="FirstName" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Last Name</label>
+        <input class="form-control" asp-for="LastName" />
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Document</label>
+        <input class="form-control" asp-for="DocumentNumber" />
+    </div>
+    <button class="btn btn-primary" type="submit">Create</button>
+</form>

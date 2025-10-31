@@ -1,0 +1,36 @@
+@model IEnumerable<Lab_Torrico_Sem11.Models.Invoice>
+
+<h2>Deleted Invoices</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>InvoiceNumber</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Customer</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var i in Model){
+    <tr>
+        <td>@i.idInvoices</td>
+        <td>@i.InvoiceNumber</td>
+        <td>@i.Date</td>
+        <td>@i.Total</td>
+        <td>@i.Customer?.FirstName @i.Customer?.LastName</td>
+        <td>
+            <form asp-action="Restore" method="post" style="display:inline">
+                <input type="hidden" name="id" value="@i.idInvoices" />
+                <button class="btn btn-sm btn-success" type="submit">Restore</button>
+            </form>
+            <form asp-action="HardDelete" method="post" style="display:inline; margin-left:5px">
+                <input type="hidden" name="id" value="@i.idInvoices" />
+                <button class="btn btn-sm btn-danger" type="submit">Delete Permanently</button>
+            </form>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

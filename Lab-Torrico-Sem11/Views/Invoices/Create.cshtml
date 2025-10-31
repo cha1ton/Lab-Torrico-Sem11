@@ -1,0 +1,32 @@
+@model Lab_Torrico_Sem11.Models.Invoice
+
+<h2>Create Invoice</h2>
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label class="form-label">Invoice Number</label>
+        <input class="form-control" asp-for="InvoiceNumber" />
+        <span asp-validation-for="InvoiceNumber" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Date</label>
+        <input class="form-control" type="datetime-local" asp-for="Date" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Total</label>
+        <input class="form-control" asp-for="Total" />
+        <span asp-validation-for="Total" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Customer</label>
+        <select class="form-select" asp-for="Customers_idCustomers" asp-items="@(ViewData["Customers"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
+            <option value="">-- Select customer --</option>
+        </select>
+        <span asp-validation-for="Customers_idCustomers" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Create</button>
+</form>
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+}

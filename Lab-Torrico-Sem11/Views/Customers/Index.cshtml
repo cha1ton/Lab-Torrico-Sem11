@@ -1,0 +1,29 @@
+@model IEnumerable<Lab_Torrico_Sem11.Models.Customer>
+
+<h2>Customers</h2>
+<p><a asp-action="Create">Create new</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>FirstName</th>
+            <th>LastName</th>
+            <th>Document</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var c in Model){
+    <tr>
+        <td>@c.idCustomers</td>
+        <td>@c.FirstName</td>
+        <td>@c.LastName</td>
+        <td>@c.DocumentNumber</td>
+        <td>
+            <a asp-action="Edit" asp-route-id="@c.idCustomers">Edit</a> |
+            <a asp-action="Delete" asp-route-id="@c.idCustomers">Delete</a>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>

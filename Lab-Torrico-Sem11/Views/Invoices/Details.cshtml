@@ -1,0 +1,30 @@
+@model Lab_Torrico_Sem11.Models.Invoice
+
+<h2>Invoice Details</h2>
+<div>
+    <p><strong>Invoice Number:</strong> @Model.InvoiceNumber</p>
+    <p><strong>Date:</strong> @Model.Date</p>
+    <p><strong>Total:</strong> @Model.Total</p>
+    <p><strong>Customer:</strong> @Model.Customer?.FirstName @Model.Customer?.LastName</p>
+</div>
+<h3>Items</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Amount</th>
+            <th>Price</th>
+            <th>SubTotal</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var d in Model.Details){
+    <tr>
+        <td>@d.Product?.Name</td>
+        <td>@d.Amount</td>
+        <td>@d.Price</td>
+        <td>@d.SubTotal</td>
+    </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,32 @@
+@model IEnumerable<Lab_Torrico_Sem11.Models.Customer>
+
+<h2>Deleted Customers</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Document</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach(var c in Model){
+    <tr>
+        <td>@c.idCustomers</td>
+        <td>@c.FirstName @c.LastName</td>
+        <td>@c.DocumentNumber</td>
+        <td>
+            <form asp-action="Restore" method="post" style="display:inline">
+                <input type="hidden" name="id" value="@c.idCustomers" />
+                <button class="btn btn-sm btn-success" type="submit">Restore</button>
+            </form>
+            <form asp-action="HardDelete" method="post" style="display:inline; margin-left:5px">
+                <input type="hidden" name="id" value="@c.idCustomers" />
+                <button class="btn btn-sm btn-danger" type="submit">Delete Permanently</button>
+            </form>
+        </td>
+    </tr>
+}
+    </tbody>
+</table>
